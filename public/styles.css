@@ -121,7 +121,7 @@ p + p { margin-top: 16px; }
 .mood-controls button { min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; background: transparent; border: 1px solid #a7b793; border-radius: 25px; color: var(--paper); font-size: 14px; }
 .mood-controls button[aria-pressed=true] { background: #efd9a1; color: #29432e; border-color: #efd9a1; }
 .mood-controls button:hover { border-color: var(--paper); }
-.moments-section :focus-visible { outline-color: #efd9a1; }
+.hero :focus-visible, .moments-section :focus-visible { outline-color: #efd9a1; }
 .mood-picture img { width: 100%; aspect-ratio: 1200 / 834; object-fit: contain; background: #1d392c; border: 1px solid #7b916c; border-radius: 16px; }
 .mood-picture figcaption { font-size: 14px; margin-top: 12px; color: #d1dcbf; }
 .comfort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-top: 38px; margin-top: 45px; border-top: 1px solid #71866a; }
