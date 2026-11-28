@@ -1,0 +1,12 @@
+{
+  "name": "little-mowments-landing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --port 8788 --infer-origin-from-routes=false",
+    "check": "node tools/check-site.mjs && node --check public/site.js && node --test tools/worker.test.mjs",
+    "deploy:check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.153.0" }
+}
