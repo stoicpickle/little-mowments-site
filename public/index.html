@@ -8,11 +8,11 @@
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Little Mowments | Relaxing Mowing Game for iPhone &amp; iPad</title>
-  <meta name="description" content="Mow twelve quiet yards to lo-fi music. Visit Creekside Cottage, watch the ducks and send a postcard from your favorite lawn. Free on iPhone and iPad.">
+  <meta name="description" content="A relaxing lawn mowing game for iPhone and iPad. Mow twelve yards to lo-fi music and send a postcard from Creekside Cottage. Free, with offline play, no ads and no account.">
   <link rel="canonical" href="https://littlemowments.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Little Mowments | Relaxing Mowing Game for iPhone &amp; iPad">
-  <meta property="og:description" content="Mow twelve quiet yards to lo-fi music. Visit Creekside Cottage, watch the ducks and send a postcard from your favorite lawn. Free on iPhone and iPad.">
+  <meta property="og:description" content="A relaxing lawn mowing game for iPhone and iPad. Mow twelve yards to lo-fi music and send a postcard from Creekside Cottage. Free, with offline play, no ads and no account.">
   <meta property="og:url" content="https://littlemowments.com/">
   <meta property="og:image" content="https://littlemowments.com/assets/creekside-social.jpg">
   <meta property="og:image:alt" content="A postcard from Creekside Cottage, with the mower and ducks beside the dock.">
@@ -30,7 +30,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta name="twitter:title" content="Little Mowments | Relaxing Mowing Game for iPhone &amp; iPad">
-<meta name="twitter:description" content="Mow twelve quiet yards to lo-fi music. Visit Creekside Cottage, watch the ducks and send a postcard from your favorite lawn. Free on iPhone and iPad.">
+<meta name="twitter:description" content="A relaxing lawn mowing game for iPhone and iPad. Mow twelve yards to lo-fi music and send a postcard from Creekside Cottage. Free, with offline play, no ads and no account.">
 <meta name="twitter:image" content="https://littlemowments.com/assets/creekside-social.jpg">
 <meta name="twitter:image:alt" content="A postcard from Creekside Cottage, with the mower and ducks beside the dock.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -50,7 +50,7 @@
       "@id": "https://littlemowments.com/#webpage",
       "url": "https://littlemowments.com/",
       "name": "Little Mowments | Relaxing Mowing Game for iPhone & iPad",
-      "description": "Mow twelve quiet yards to lo-fi music. Visit Creekside Cottage, watch the ducks and send a postcard from your favorite lawn. Free on iPhone and iPad.",
+      "description": "A relaxing lawn mowing game for iPhone and iPad. Mow twelve yards to lo-fi music and send a postcard from Creekside Cottage. Free, with offline play, no ads and no account.",
       "isPartOf": {
         "@id": "https://littlemowments.com/#website"
       },
@@ -64,7 +64,7 @@
       "@id": "https://littlemowments.com/#game",
       "name": "Little Mowments",
       "url": "https://littlemowments.com/",
-      "description": "Mow twelve quiet yards to lo-fi music. Visit Creekside Cottage, watch the ducks and send a postcard from your favorite lawn. Free on iPhone and iPad.",
+      "description": "A relaxing lawn mowing game for iPhone and iPad. Mow twelve yards to lo-fi music and send a postcard from Creekside Cottage. Free, with offline play, no ads and no account.",
       "image": "https://littlemowments.com/assets/hero-mowing.jpg",
       "applicationCategory": "GameApplication",
       "downloadUrl": "https://apps.apple.com/app/little-mowments/id6825610405",
@@ -83,7 +83,7 @@
         "Casual"
       ],
       "playMode": "https://schema.org/SinglePlayer",
-      "inLanguage": "en"
+      "inLanguage": ["en", "ja", "ko"]
     }
   ]
 }
@@ -102,11 +102,17 @@
       <p class="eyebrow">Lo-fi lawn mowing</p>
       <h1 id="hero-title">A little time<br><em>outside.</em></h1>
       <p class="intro">Put on the lo-fi, pick a yard and mow a few stripes. When the ducklings paddle past, you can always park the mower.</p>
-      <div class="hero-actions"><a class="app-store-badge" href="https://apps.apple.com/app/little-mowments/id6825610405"><img src="assets/download-on-the-app-store.svg" width="156" height="52" alt="Download on the App Store"></a><span class="platform-note">Free on iPhone &amp; iPad</span></div><a class="text-link hero-explore" href="#yards">Explore the six houses <span aria-hidden="true">↓</span></a>
+      <div class="hero-actions"><a class="app-store-badge" href="https://apps.apple.com/app/little-mowments/id6825610405"><img src="assets/download-on-the-app-store.svg" width="156" height="52" alt="Download on the App Store"></a><span class="platform-note">Free on iPhone &amp; iPad · No ads</span></div><a class="text-link hero-explore" href="#yards">Explore the six houses <span aria-hidden="true">↓</span></a>
     </div>
-    <figure class="cottage-print">
-      <img src="assets/creekside-cottage.webp" alt="Illustrated Creekside Cottage with a winding stone path and a creek along the garden." width="790" height="790" fetchpriority="high">
-      <figcaption><span>Creekside Cottage</span><a href="#creekside">New in 1.4 ↓</a></figcaption>
+    <figure class="gameplay-print">
+      <div class="gameplay-player">
+        <video id="mowing-video" width="1152" height="532" controls muted playsinline preload="none" poster="/assets/hero-1-1-poster.jpg" aria-label="Silent gameplay showing mowing stripes, garden visitors and changes in lighting">
+          <source src="/assets/hero-1-1.mp4" type="video/mp4">
+          <a href="/assets/hero-1-1.mp4">Watch the gameplay clip</a>
+        </video>
+        <button class="play-clip" type="button" aria-controls="mowing-video" hidden><span aria-hidden="true">▶</span> Play clip</button>
+      </div>
+      <figcaption><span>Twenty seconds on the lawn</span><small>iPhone gameplay</small></figcaption>
     </figure>
   </section>
   <section id="creekside" class="update-feature wrap" aria-labelledby="update-title">
@@ -123,20 +129,16 @@
     </figure>
   </section>
 
-  <details class="gameplay-clip wrap"><summary>Watch the gameplay clip</summary>    <figure class="hero-picture">
-      <div class="game-frame"><div class="hero-media"><img src="assets/hero-1-1-poster.jpg" width="1152" height="532" alt="Real gameplay: a mower leaves a curved stripe beside the shade tree in Bluebell Cottage's backyard." loading="lazy"><video id="mowing-video" width="1152" height="532" data-src="assets/hero-1-1.mp4" poster="assets/hero-1-1-poster.jpg" muted playsinline loop preload="none" hidden aria-label="Silent Little Mowments 1.1 gameplay: mowing in three lighting moods, a ball, a sprinkler and Fernwood's hammock."></video></div></div>
-      <figcaption><span class="frame-label">Captured in-game</span><span>20 seconds of mowing</span><button class="clip-control" type="button" aria-controls="mowing-video" hidden>Play mowing clip</button></figcaption>
-    </figure></details>
   <section class="yards-section section-space" id="yards" aria-labelledby="yards-title">
     <div class="wrap">
       <div class="section-heading"><div><p class="eyebrow">Six houses. Twelve yards.</p><h2 id="yards-title">Find your favorite<br>patch of green.</h2></div><p>Every house has a front and back lawn, all open from the start. Take the side gate between them and pick up where you left off.</p></div>
       <div class="yard-tabs" hidden role="tablist" aria-label="Explore the six houses">
-        <button type="button" class="yard-tab" role="tab" id="tab-classic" aria-controls="yard-panel" aria-selected="true" data-yard="classic"><img src="assets/yard-classic.webp" alt="" width="96" height="96"><span>Buttercup House<small>Porch-side company</small></span></button>
-        <button type="button" class="yard-tab" role="tab" id="tab-orchard" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="orchard"><img src="assets/yard-orchard.webp" alt="" width="96" height="96"><span>Orchard Loop<small>Room to wander</small></span></button>
-        <button type="button" class="yard-tab" role="tab" id="tab-cottage" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="cottage"><img src="assets/yard-cottage.webp" alt="" width="96" height="96"><span>Bluebell Cottage<small>Take the winding way</small></span></button>
-        <button type="button" class="yard-tab" role="tab" id="tab-pumpkin" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="pumpkin"><img src="assets/yard-pumpkin.webp" alt="" width="96" height="96"><span>Pumpkin Porch<small>Autumn, anytime</small></span></button>
-        <button type="button" class="yard-tab" role="tab" id="tab-fernwood" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="fernwood"><img src="assets/yard-fernwood.webp" alt="" width="96" height="96"><span>Fernwood Cabin<small>Into the woods</small></span></button>
-        <button type="button" class="yard-tab" role="tab" id="tab-creekside" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="creekside"><img src="assets/yard-creekside.webp" alt="" width="96" height="96"><span>Creekside Cottage<small>Down by the dock</small></span></button>
+        <button type="button" class="yard-tab" role="tab" id="tab-classic" aria-controls="yard-panel" aria-selected="true" data-yard="classic"><img src="assets/tab-classic.webp" loading="lazy" decoding="async" alt="" width="96" height="96"><span>Buttercup House<small>Porch-side company</small></span></button>
+        <button type="button" class="yard-tab" role="tab" id="tab-orchard" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="orchard"><img src="assets/tab-orchard.webp" loading="lazy" decoding="async" alt="" width="96" height="96"><span>Orchard Loop<small>Room to wander</small></span></button>
+        <button type="button" class="yard-tab" role="tab" id="tab-cottage" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="cottage"><img src="assets/tab-cottage.webp" loading="lazy" decoding="async" alt="" width="96" height="96"><span>Bluebell Cottage<small>Take the winding way</small></span></button>
+        <button type="button" class="yard-tab" role="tab" id="tab-pumpkin" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="pumpkin"><img src="assets/tab-pumpkin.webp" loading="lazy" decoding="async" alt="" width="96" height="96"><span>Pumpkin Porch<small>Autumn, anytime</small></span></button>
+        <button type="button" class="yard-tab" role="tab" id="tab-fernwood" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="fernwood"><img src="assets/tab-fernwood.webp" loading="lazy" decoding="async" alt="" width="96" height="96"><span>Fernwood Cabin<small>Into the woods</small></span></button>
+        <button type="button" class="yard-tab" role="tab" id="tab-creekside" aria-controls="yard-panel" aria-selected="false" tabindex="-1" data-yard="creekside"><img src="assets/tab-creekside.webp" loading="lazy" decoding="async" alt="" width="96" height="96"><span>Creekside Cottage<small>Down by the dock</small></span></button>
       </div>
       <div class="yard-panel" id="yard-panel" role="tabpanel" aria-labelledby="tab-classic" tabindex="0">
         <div class="yard-image"><img id="yard-image" src="assets/property-buttercup.jpg" width="1500" height="1124" alt="Buttercup House and its sunny front lawn." loading="lazy"></div>
@@ -178,6 +180,6 @@
 
   <section class="closing section-space" aria-labelledby="closing-title"><div class="wrap closing-inner"><div><p class="eyebrow">Six houses. Twelve yards.</p><h2 id="closing-title">Your patch of green<br>is waiting.</h2></div><div class="closing-copy"><p class="release-status"><span class="status-dot" aria-hidden="true"></span>Available now for iPhone &amp; iPad</p><p>Six houses, twelve yards and a little time to yourself.<br>Free to download.</p><a class="button primary" href="https://apps.apple.com/app/little-mowments/id6825610405">Get Little Mowments <span aria-hidden="true">↗</span></a><p class="small-note">Progress saves on your device. No cloud sync.</p><a class="text-link" href="mailto:hello@littlemowments.com">Questions? Say hello <span aria-hidden="true">↗</span></a></div></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-main"><a class="footer-brand" href="#top">Little Mowments<span>A little time outside.</span></a><div class="footer-links"><a href="#questions">Game questions</a><a href="/support">Help &amp; support</a><a href="/privacy">Privacy</a><a href="mailto:hello@littlemowments.com">Say hello ↗</a></div><p class="artist-note">Make lo-fi music?<br><a href="mailto:hello@littlemowments.com?subject=Music%20for%20Little%20Mowments">We'd love to hear it. ↗</a></p></div><div class="wrap footer-bottom"><span>© 2026 Little Mowments</span><span>Made for iPhone &amp; iPad.</span></div></footer>
+<footer class="footer"><div class="wrap footer-main"><a class="footer-brand" href="#top">Little Mowments<span>A little time outside.</span></a><div class="footer-links"><a href="/press">Press kit</a><a href="#questions">Game questions</a><a href="/support">Help &amp; support</a><a href="/privacy">Privacy</a><a href="mailto:hello@littlemowments.com">Say hello ↗</a></div><p class="artist-note">Make lo-fi music?<br><a href="mailto:hello@littlemowments.com?subject=Music%20for%20Little%20Mowments">We'd love to hear it. ↗</a></p></div><div class="wrap footer-bottom"><span>© 2026 Little Mowments</span><span>Made for iPhone &amp; iPad.</span></div></footer>
 </body>
 </html>

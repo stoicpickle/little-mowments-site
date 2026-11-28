@@ -5,7 +5,7 @@ const root = resolve('public');
 const errors=[];
 const headers=await readFile(join(root,'_headers'),'utf8');
 const seenTitles = new Set();
-const canonicalPages = { 'index.html': '/', 'support.html': '/support', 'privacy.html': '/privacy' };
+const canonicalPages = { 'index.html': '/', 'support.html': '/support', 'privacy.html': '/privacy', 'press.html': '/press' };
 for(const filename of (await readdir(root)).filter(name=>name.endsWith('.html'))){
   const html=await readFile(join(root,filename),'utf8');
   for(const [,ref] of html.matchAll(/(?:src|href|poster)="([^"#?]+)(?:[?#][^"]*)?"/g)){
@@ -40,7 +40,7 @@ for(const filename of (await readdir(root)).filter(name=>name.endsWith('.html'))
     if (!html.includes('name="apple-itunes-app" content="app-id=6825610405"')) errors.push(`${filename}: missing official Smart App Banner`);
     if (/coming soon|free at launch/i.test(html)) errors.push(`${filename}: stale prerelease copy`);
     if (/four (?:houses|homes)|eight (?:yards|lawns)|golden hour|new afternoon/i.test(html)) errors.push(`${filename}: stale 1.0 copy`);
-    if (!html.includes('Regrow grass') || !/only the (?:current yard|yard you are in)/.test(html)) errors.push(`${filename}: current-yard regrowth explanation missing`);
+    if (filename !== 'press.html' && (!html.includes('Regrow grass') || !/only the (?:current yard|yard you are in)/.test(html))) errors.push(`${filename}: current-yard regrowth explanation missing`);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     if (!title || seenTitles.has(title)) errors.push(`${filename}: missing or duplicate title`);
     seenTitles.add(title);

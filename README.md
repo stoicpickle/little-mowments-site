@@ -17,7 +17,7 @@ npm run deploy:check
 Open http://localhost:8788. Check the home page at phone, tablet and desktop
 widths, hero video play/pause and reduced-motion fallback, the before/after
 mowing comparison, all six yard tabs (including arrow-key navigation), all three
-lighting buttons, and the support/privacy pages.
+lighting buttons, and the press, support and privacy pages.
 Local captures and asset provenance
 are kept in ignored `evidence/`; credentials must stay outside the repository.
 
@@ -60,7 +60,7 @@ do not change the app binary or submit a new app version.
 
 ## Release copy
 
-The landing page links to the live US App Store listing for **Little Mowments 1.4** (Apple ID `6825610405`). Version 1.4 adds Creekside Cottage, bringing the game to six houses and twelve yards. The homepage pairs its game-menu illustration with an actual in-game postcard. The earlier 1.0 lookup receipt remains in `evidence/live-launch-2026-11-01/`.
+The landing page links to the live US App Store listing for **Little Mowments 1.4** (Apple ID `6825610405`). Version 1.4 adds Creekside Cottage, bringing the game to six houses and twelve yards. The homepage features a tap-to-play iPhone clip and an actual Creekside postcard. The earlier 1.0 lookup receipt remains in `evidence/live-launch-2026-11-01/`.
 
 The hero uses Apple's unmodified black Download on the App Store SVG from
 https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg.
@@ -91,10 +91,8 @@ details, credentials, game saves, archives or device evidence belong in
   read or written.
 - The optional gameplay clip is the 20-second 1.1 native iPhone preview,
   encoded H.264/yuv420p at 1152 x 532 and 30 fps with faststart. It is 1.16 MiB.
-  It pauses off-screen and in background tabs, has a visible pause button,
-  and does not load automatically for reduced-motion or data-saving users.
-  Those visitors can choose to play it. No-JavaScript and failed-media visits
-  retain the still image. Browser power-saving rules may block autoplay.
+  The poster loads first. Playback starts on request, uses native controls, and pauses off-screen or in a background tab when JavaScript is available. The native player also works without JavaScript.
+- The six yard tabs use 192-pixel WebP thumbnails, lazy loaded. The press kit at /press links directly to five gameplay stills, the app icon, wordmark and silent MP4.
 - Fernwood's front image uses native iPad gallery capture `03-fernwood`;
   the back image uses `01-stripes` (the `05-fernwood` capture is also a front
   view). The three mood images use the same Pumpkin Porch camera and state.

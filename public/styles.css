@@ -62,17 +62,6 @@ p + p { margin-top: 16px; }
 .button span { font-size: 22px; }
 .platform-note { font-size: 14px; line-height: 1.6; color: var(--muted); }
 .platform-note strong { font-weight: 500; }
-.hero-picture { min-width: 0; }
-.game-frame { padding: 10px; background: #e3e7d4; border: 1px solid #c5cfb1; border-radius: 22px; box-shadow: 0 18px 30px -28px #425738; }
-.game-frame img { width: 100%; aspect-ratio: 1152 / 532; object-fit: contain; border-radius: 14px; background: #becba8; }
-.hero-media { position: relative; }
-.hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
-.hero-media video[hidden], .clip-control[hidden] { display: none; }
-.clip-control { min-height: 44px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--green); font-size: 13px; font-weight: 600; }
-.clip-control:hover { border-color: var(--orange); }
-.hero-picture figcaption { flex-wrap: wrap; align-items: center; }
-.hero-picture figcaption { display: flex; justify-content: space-between; gap: 18px; font-size: 14px; color: var(--muted); padding: 12px 4px 0; }
-.frame-label { color: var(--orange); font-weight: 600; }
 .update-feature { display: grid; grid-template-columns: minmax(180px, .65fr) 1.6fr; gap: 32px; align-items: center; padding: 24px; margin-bottom: 36px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .update-feature > img { width: 100%; border-radius: 13px; }
 .update-copy { min-width: 0; }
@@ -202,12 +191,8 @@ p + p { margin-top: 16px; }
   .hero-actions { margin-top: 20px; gap: 15px 18px; }
   .button { min-height: 48px; font-size: 14px; padding: 11px 18px; gap: 24px; }
   .platform-note { font-size: 14px; }
-  .hero-picture { margin-top: 25px; }
   .update-feature { grid-template-columns: 1fr; gap: 20px; padding: 18px; margin-bottom: 25px; }
   .update-feature > img { max-height: 230px; object-fit: contain; background: var(--sage); }
-  .game-frame { padding: 7px; border-radius: 17px; }
-  .game-frame img { border-radius: 10px; }
-  .hero-picture figcaption { font-size: 13px; gap: 12px; }
   .reassurance { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px; font-size: 13px; padding-block: 18px 23px; }
   .reassurance li { align-items: baseline; gap: 7px; }
   .section-space { padding-block: 55px; }
@@ -226,8 +211,6 @@ p + p { margin-top: 16px; }
   .yard-tab img { width: 75px; height: 75px; }
   .yard-tab > span { font-size: 15px; }
   .yard-tab small { font-size: 12px; }
-  .yard-tab:last-child { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 14px; }
-  .yard-tab:last-child > span { padding: 0; text-align: left; }
   .yard-panel { display: block; border-radius: 17px; }
   .yard-image { padding: 8px; }
   .yard-image img { border-radius: 10px; }
@@ -269,7 +252,7 @@ p + p { margin-top: 16px; }
 .app-store-badge img { display: block; width: auto; height: 52px; max-width: none; }
 .hero-explore { display: inline-block; margin-top: 12px; }
 
-/* The illustrated house is the same artwork players see in the yard picker. */
+/* The gameplay poster stays still until the visitor presses play. */
 .hero {
   grid-template-columns: 1fr 1fr;
   padding: clamp(28px,4vw,62px) clamp(24px,5vw,76px);
@@ -283,28 +266,37 @@ p + p { margin-top: 16px; }
 .hero h1 em { color: #e6c881; }
 .hero .eyebrow, .hero .text-link { color: #f0d396; }
 .hero .intro, .hero .platform-note { color: #e5eadb; }
-.cottage-print {
-  background: #e6e8cc;
-  color: #263f32;
-  border: 10px solid #fff8e6;
-  box-shadow: 3px 9px 0 #182f25;
-  transform: rotate(2deg);
-}
-.cottage-print img { width: 100%; height: clamp(200px,26vw,372px); object-fit: contain; padding: 12px; }
-.cottage-print figcaption { background: #fff8e6; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 6px 0; }
-.cottage-print figcaption span { font: italic clamp(18px,2vw,28px) Georgia,serif; }
-.cottage-print a { color: #58462b; font-size: 14px; padding: 6px 0; }
+.gameplay-print { min-width: 0; background: #fff8e6; color: #263f32; padding: 8px; box-shadow: 3px 8px 0 #182f25; }
+.gameplay-player { position: relative; }
+.gameplay-player video { display: block; width: 100%; height: auto; background: #23372f; }
+.play-clip { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); border: 1px solid #e8dcbf; border-radius: 32px; padding: 0 18px; min-height: 44px; background: #fff8e6; color: #223f33; font-weight: 650; white-space: nowrap; }
+.play-clip span { margin-right: 5px; }
+.gameplay-print figcaption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; padding: 9px 4px 2px; gap: 2px 12px; }
+.gameplay-print figcaption span { font: italic clamp(17px,2vw,23px) Georgia,serif; }
+.gameplay-print figcaption small { color: #4e6154; }
+@media (max-width: 760px) { .gameplay-print { margin-top: 24px; } }
 .update-feature { grid-template-columns: 1.15fr 1fr; padding: clamp(20px,3vw,42px); gap: clamp(26px,4vw,62px); border-radius: 4px; }
 .update-feature > img { border: 6px solid #fff; border-radius: 0; box-shadow: 0 2px 12px #283d301b; }
-.gameplay-clip { margin-block: -32px 52px; border-block: 1px solid var(--line); }
-.gameplay-clip summary { padding-block: 15px; cursor: pointer; font-weight: 600; }
-.gameplay-clip figure { max-width: 900px; margin: 12px auto 25px; }
 @media (min-width: 761px) { .yard-tabs { grid-template-columns: repeat(6,minmax(0,1fr)); } }
 @media (max-width: 760px) {
   .hero { padding: 26px 20px 24px; margin-block: 14px 22px; }
   .hero h1 { font-size: clamp(52px,12vw,76px); }
-  .cottage-print { margin: 27px 3px 4px; transform: rotate(1deg); border-width: 6px; }
-  .cottage-print img { height: clamp(180px,50vw,260px); }
   .update-feature { display: flex; flex-direction: column; align-items: stretch; }
-  .gameplay-clip { margin-block: -10px 32px; }
 }
+
+.press-kit { max-width: 1020px; padding-block: clamp(36px,6vw,76px); }
+.press-kit h1 { font-size: clamp(54px,8vw,92px); line-height: 1; }
+.press-kit .intro { max-width: 62ch; }
+.press-facts, .press-downloads, .press-stills { display: grid; gap: 16px; }
+.press-facts, .press-downloads { grid-template-columns: repeat(auto-fit,minmax(min(205px,100%),1fr)); }
+.press-facts { margin: 32px 0 16px; padding-block: 18px; border-block: 1px solid var(--line); }
+.press-facts dt, .press-kit small { color: var(--muted); font-size: 14px; }
+.press-facts dd { margin: 4px 0 0; }
+.press-kit section { margin-top: 44px; }
+.press-kit h2 { margin-bottom: 16px; }
+.press-downloads a, .press-stills a { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-weight: 600; text-decoration: none; }
+.press-downloads small, .press-stills small { display: block; font-weight: 400; }
+.press-stills { grid-template-columns: repeat(auto-fit,minmax(min(275px,100%),1fr)); }
+.press-stills img { aspect-ratio: 3/2; object-fit: contain; background: var(--sage); width: 100%; }
+.press-stills span { display: block; padding-top: 8px; }
+.press-downloads a:hover, .press-stills a:hover { border-color: var(--orange); }

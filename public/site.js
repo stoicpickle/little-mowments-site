@@ -99,60 +99,30 @@ cutButtons.forEach(button => button.addEventListener('click', () => {
 }));
 document.querySelector('.segmented-controls').hidden = false;
 
-// Keep the still image for reduced motion, data-saving and no-JavaScript visits.
+// The poster and native player work without JavaScript. Fetch the clip on play.
 const mowingVideo = document.querySelector('#mowing-video');
-const clipControl = document.querySelector('.clip-control');
-if (mowingVideo && clipControl) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const connection = navigator.connection;
-  let inView = false;
-  let manuallyPaused = false;
-  let requestedPlayback = false;
-  clipControl.hidden = false;
-  mowingVideo.muted = true;
-
-  function showPlaybackState() {
-    clipControl.textContent = mowingVideo.paused ? 'Play mowing clip' : 'Pause mowing clip';
-  }
-  function syncPlayback() {
-    const mayAutoplay = !reducedMotion.matches && !connection?.saveData;
-    if (!manuallyPaused && inView && !document.hidden && (mayAutoplay || requestedPlayback)) {
-      if (!mowingVideo.getAttribute('src')) mowingVideo.src = mowingVideo.dataset.src;
-      // Safari/Low Power Mode can reject autoplay; the play button stays usable.
-      mowingVideo.play().catch(showPlaybackState);
-    } else {
-      mowingVideo.pause();
-    }
-  }
+const playClip = document.querySelector('.play-clip');
+if (mowingVideo && playClip) {
+  mowingVideo.controls = false;
+  playClip.hidden = false;
+  playClip.addEventListener('click', () => {
+    mowingVideo.controls = true;
+    mowingVideo.play().catch(() => {
+      playClip.hidden = true;
+      mowingVideo.focus();
+    });
+  });
   mowingVideo.addEventListener('playing', () => {
-    mowingVideo.hidden = false;
-    showPlaybackState();
+    if (document.activeElement === playClip) mowingVideo.focus();
+    playClip.hidden = true;
   });
-  mowingVideo.addEventListener('pause', showPlaybackState);
-  mowingVideo.addEventListener('error', () => {
-    mowingVideo.hidden = true;
-    clipControl.hidden = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) mowingVideo.pause();
   });
-  clipControl.addEventListener('click', () => {
-    manuallyPaused = !mowingVideo.paused;
-    requestedPlayback = !manuallyPaused;
-    syncPlayback();
-  });
-  reducedMotion.addEventListener('change', () => {
-    requestedPlayback = false;
-    if (reducedMotion.matches) mowingVideo.hidden = true;
-    syncPlayback();
-  });
-  connection?.addEventListener('change', syncPlayback);
-  document.addEventListener('visibilitychange', syncPlayback);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      syncPlayback();
-    }, { threshold: 0.15 }).observe(document.querySelector('.hero-picture'));
-  } else {
-    inView = true;
-    syncPlayback();
+      if (!entry.isIntersecting) mowingVideo.pause();
+    }).observe(mowingVideo);
   }
 }
 
