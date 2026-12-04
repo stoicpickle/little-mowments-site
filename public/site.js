@@ -1,6 +1,7 @@
 'use strict';
 // These controls only change the local page. No storage, analytics or remote API.
 const yardTabs = [...document.querySelectorAll('[data-yard]')];
+const yardTabList = document.querySelector('.yard-tabs');
 
 function selectYard(tab) {
   for (const item of yardTabs) {
@@ -12,6 +13,11 @@ function selectYard(tab) {
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', item.id);
   }
+  // Scroll only the tab strip, not the page, when a selected house is offscreen.
+  const strip = yardTabList.getBoundingClientRect();
+  const selected = tab.getBoundingClientRect();
+  if (selected.left < strip.left) yardTabList.scrollLeft += selected.left - strip.left - 6;
+  if (selected.right > strip.right) yardTabList.scrollLeft += selected.right - strip.right + 6;
 }
 
 function linkedTab() {
@@ -27,7 +33,7 @@ function openLinkedYard() {
   panel.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
-document.querySelector('.yard-tabs').hidden = false;
+yardTabList.hidden = false;
 selectYard(linkedTab() || yardTabs[0]);
 if (linkedTab()) openLinkedYard();
 window.addEventListener('hashchange', openLinkedYard);
@@ -35,8 +41,8 @@ window.addEventListener('hashchange', openLinkedYard);
 yardTabs.forEach((tab, index) => {
   tab.addEventListener('click', () => {
     const hash = '#' + tab.getAttribute('aria-controls');
-    if (location.hash === hash) openLinkedYard();
-    else location.hash = hash;
+    selectYard(tab);
+    if (location.hash !== hash) history.pushState(history.state, '', hash);
   });
   tab.addEventListener('keydown', event => {
     let next;
@@ -89,6 +95,16 @@ if (mowingVideo && playClip) {
       mowingVideo.focus();
     });
   };
+  document.querySelectorAll('a[href="#gameplay"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (location.hash !== '#gameplay') history.pushState(history.state, '', '#gameplay');
+      document.querySelector('#gameplay').scrollIntoView({ block: 'start', behavior: 'instant' });
+      play();
+      mowingVideo.focus({ preventScroll: true });
+    });
+  });
   sound.hidden = false;
   sound.addEventListener('click', () => {
     mowingVideo.muted = !mowingVideo.muted;
@@ -109,7 +125,11 @@ if (mowingVideo && playClip) {
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) mowingVideo.pause();
+      if (!entry.isIntersecting) {
+        // A queued offscreen entry can arrive just after the gameplay link scrolls here.
+        const rect = mowingVideo.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) mowingVideo.pause();
+      }
     }).observe(mowingVideo);
   }
 }
