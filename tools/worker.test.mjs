@@ -29,19 +29,21 @@ const clipEnv = { ASSETS: { fetch: request => new Response(request.method === 'H
   headers: { 'Content-Type': 'video/mp4', ETag: '"clip-v1"' }
 }) } };
 
-test('1.1 hero supports Safari range playback and keeps asset headers', async () => {
-  const url = 'https://littlemowments.com/assets/hero-1-1.mp4';
-  const response = await worker.fetch(new Request(url, {headers: {Range: 'bytes=0-1'}}), clipEnv);
-  assert.equal(response.status, 206);
-  assert.equal(response.headers.get('Content-Range'), 'bytes 0-1/10');
-  assert.equal(response.headers.get('Content-Length'), '2');
-  assert.equal(response.headers.get('Content-Type'), 'video/mp4');
-  assert.equal(response.headers.get('ETag'), '"clip-v1"');
-  assert.equal(await response.text(), '01');
-  const head = await worker.fetch(new Request(url, {method: 'HEAD'}), clipEnv);
-  assert.equal(head.headers.get('Accept-Ranges'), 'bytes');
-  assert.equal(await head.text(), '');
-});
+for (const file of ['hero-1-1.mp4', 'hero-1-5.mp4']) {
+  test(file + ' supports Safari range playback and keeps asset headers', async () => {
+    const url = 'https://littlemowments.com/assets/' + file;
+    const response = await worker.fetch(new Request(url, {headers: {Range: 'bytes=0-1'}}), clipEnv);
+    assert.equal(response.status, 206);
+    assert.equal(response.headers.get('Content-Range'), 'bytes 0-1/10');
+    assert.equal(response.headers.get('Content-Length'), '2');
+    assert.equal(response.headers.get('Content-Type'), 'video/mp4');
+    assert.equal(response.headers.get('ETag'), '"clip-v1"');
+    assert.equal(await response.text(), '01');
+    const head = await worker.fetch(new Request(url, {method: 'HEAD'}), clipEnv);
+    assert.equal(head.headers.get('Accept-Ranges'), 'bytes');
+    assert.equal(await head.text(), '');
+  });
+}
 
 test('video supports Safari probes, suffixes, open ranges and clamped ends', async () => {
   for (const [range, expected, contentRange] of [

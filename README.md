@@ -16,7 +16,7 @@ npm run deploy:check
 
 Open http://localhost:8788. Check the home page at phone, tablet and desktop
 widths, hero video play/pause and reduced-motion fallback, the before/after
-mowing comparison, all six yard tabs (including arrow-key navigation), all three
+mowing comparison, all eight house tabs (including arrow-key navigation), all three
 lighting buttons, and the press, support and privacy pages.
 Local captures and asset provenance
 are kept in ignored `evidence/`; credentials must stay outside the repository.
@@ -26,7 +26,7 @@ are kept in ignored `evidence/`; credentials must stay outside the repository.
 Production: https://littlemowments.com, published on Cloudflare October 26,
 2026. Deployment receipts and browser proof are kept in ignored `evidence/`.
 
-Deploy only `public/` using `npm run deploy`. `wrangler.jsonc` defines a
+Deploy from the current `main` checkout using `npm run deploy`. It runs the site checks before uploading the Worker and `public/`. Run `npm run check:live` on a clean checkout to compare the repository with production before starting a release. It compares against the Worker directly to exclude HTML transformations applied by the custom domain. `wrangler.jsonc` defines a
 Cloudflare Worker serving Static Assets, with a small canonical-redirect
 handler and no database. The handler redirects HTTP and `www` traffic to the
 HTTPS apex domain, preserving paths and queries; content and video range
@@ -60,7 +60,7 @@ do not change the app binary or submit a new app version.
 
 ## Release copy
 
-The landing page links to the live US App Store listing for **Little Mowments 1.4** (Apple ID `6825610405`). Version 1.4 adds Creekside Cottage, bringing the game to six houses and twelve yards. The homepage features a tap-to-play iPhone clip and an actual Creekside postcard. The earlier 1.0 lookup receipt remains in `evidence/live-launch-2026-11-01/`.
+The homepage presents Little Mowments 1.5 (Apple ID `6825610405`). Supper House brings the free download to seven houses and fourteen lawns. Lamplight Bend is an optional purchase. The closing download section, including its tracked App Store link and Buttercup House illustration, lives in `public/index.html` and `public/styles.css`.
 
 The hero uses Apple's unmodified black Download on the App Store SVG from
 https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg.
@@ -89,18 +89,17 @@ details, credentials, game saves, archives or device evidence belong in
   disabled. Original captures, the capture script and a hash manifest are
   in ignored `evidence/landing-v2-assets/`. Production game saves were not
   read or written.
-- The optional gameplay clip is the 20-second 1.1 native iPhone preview,
-  encoded H.264/yuv420p at 1152 x 532 and 30 fps with faststart. It is 1.16 MiB.
+- The current 1.5 gameplay clip shows Supper House and Lamplight Bend and has an optional sound control.
   The poster loads first. Playback starts on request, uses native controls, and pauses off-screen or in a background tab when JavaScript is available. The native player also works without JavaScript.
-- The six yard tabs use 192-pixel WebP thumbnails, lazy loaded. The press kit at /press links directly to five gameplay stills, the app icon, wordmark and silent MP4.
+- The eight house tabs use lazy-loaded WebP thumbnails. The press kit at /press links to gameplay stills, the app icon, wordmark and current MP4.
 - Fernwood's front image uses native iPad gallery capture `03-fernwood`;
   the back image uses `01-stripes` (the `05-fernwood` capture is also a front
   view). The three mood images use the same Pumpkin Porch camera and state.
   Source paths, dimensions, hashes and video validation are in ignored
   `evidence/site-1.1-2026-11-06/media.json`.
 - The previous eight-second hero and original mood assets remain available
-  for older cached pages. The total asset bundle is 7.25 MiB under an 8 MiB
-  cap, including both videos and retained images; it is not an initial page
+  for older cached pages. The total asset budget is 10 MiB,
+  including the three videos and retained images; it is not an initial page
   download. Only the current video loads, images below the hero are lazy,
   and alternate yard/mood images load when selected. No audio plays here.
 - Original captures and older manifests remain in ignored

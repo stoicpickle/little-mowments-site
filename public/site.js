@@ -1,58 +1,44 @@
 'use strict';
 // These controls only change the local page. No storage, analytics or remote API.
-const yards = {
-  classic: {
-    name: 'Buttercup House', number: '01 / 06', image: 'property-buttercup.jpg',
-    alt: "Buttercup House and its sunny front lawn.",
-    description: "A sunny front lawn with a cat keeping watch by the door. Out back, there's a ball to bump around."
-  },
-  orchard: {
-    name: 'Orchard Loop', number: '02 / 06', image: 'property-orchard.jpg',
-    alt: 'Orchard Loop, with fruit trees, a parked car and a broad lawn to mow.',
-    description: 'Fruit trees to steer around, room for long mowing lines, and a sprinkler working away in the backyard.'
-  },
-  cottage: {
-    name: 'Bluebell Cottage', number: '03 / 06', image: 'property-cottage.jpg',
-    alt: 'Bluebell Cottage, with a curved stone path through its front lawn.',
-    description: 'A blue cottage, flower beds and a winding stone walk. Follow the edges or make your own curves in the grass.'
-  },
-  pumpkin: {
-    name: 'Pumpkin Porch', number: '04 / 06', image: 'property-pumpkin.jpg',
-    alt: 'Pumpkin Porch, with curved lawns, autumn trees and pumpkins.',
-    description: 'Orange leaves, curved lawn borders and pumpkins that glow when the light gets low. Autumn whenever you feel like it.'
-  },
-  creekside: {
-    name: 'Creekside Cottage', number: '06 / 06', image: 'property-creekside.webp',
-    alt: 'Creekside Cottage with its blue roof and a garden beside the stream.',
-    description: 'Mow beside the creek, then take the side gate to the backyard. A small wooden dock looks out over the water and its resident ducks.'
-  },
-  fernwood: {
-    name: 'Fernwood Cabin', number: '05 / 06', image: 'property-fernwood-front.jpg',
-    alt: 'Fernwood Cabin with a cedar porch, moss-green roof and stepping-stone walk through the front lawn.',
-    description: 'A cedar cabin tucked into the trees. Follow the winding stones out front, then find a curious squirrel and a gently swaying hammock in the backyard.'
-  }
-};
-
 const yardTabs = [...document.querySelectorAll('[data-yard]')];
-function chooseYard(button) {
-  const yard = yards[button.dataset.yard];
-  if (!yard) return;
-  yardTabs.forEach(tab => {
-    const selected = tab === button;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-  });
-  const image = document.querySelector('#yard-image');
-  image.src = `assets/${yard.image}`;
-  image.alt = yard.alt;
-  document.querySelector('#yard-name').textContent = yard.name;
-  document.querySelector('#yard-number').textContent = yard.number;
-  document.querySelector('#yard-description').textContent = yard.description;
-  document.querySelector('#yard-panel').setAttribute('aria-labelledby', button.id);
+
+function selectYard(tab) {
+  for (const item of yardTabs) {
+    const active = item === tab;
+    const panel = document.getElementById(item.getAttribute('aria-controls'));
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+    panel.hidden = !active;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', item.id);
+  }
 }
-yardTabs.forEach((button, index) => {
-  button.addEventListener('click', () => chooseYard(button));
-  button.addEventListener('keydown', event => {
+
+function linkedTab() {
+  return yardTabs.find(tab => tab.getAttribute('aria-controls') === location.hash.slice(1));
+}
+
+function openLinkedYard() {
+  const tab = linkedTab();
+  if (!tab) return;
+  selectYard(tab);
+  const panel = document.getElementById(tab.getAttribute('aria-controls'));
+  panel.focus({ preventScroll: true });
+  panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+document.querySelector('.yard-tabs').hidden = false;
+selectYard(linkedTab() || yardTabs[0]);
+if (linkedTab()) openLinkedYard();
+window.addEventListener('hashchange', openLinkedYard);
+
+yardTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => {
+    const hash = '#' + tab.getAttribute('aria-controls');
+    if (location.hash === hash) openLinkedYard();
+    else location.hash = hash;
+  });
+  tab.addEventListener('keydown', event => {
     let next;
     if (event.key === 'ArrowRight') next = (index + 1) % yardTabs.length;
     if (event.key === 'ArrowLeft') next = (index - 1 + yardTabs.length) % yardTabs.length;
@@ -60,18 +46,10 @@ yardTabs.forEach((button, index) => {
     if (event.key === 'End') next = yardTabs.length - 1;
     if (next === undefined) return;
     event.preventDefault();
-    chooseYard(yardTabs[next]);
-    yardTabs[next].focus();
-  });
-});
-document.querySelector('.yard-tabs').hidden = false;
-
-document.querySelectorAll('[data-explore-yard]').forEach(link => {
-  link.addEventListener('click', () => {
-    const tab = yardTabs.find(item => item.dataset.yard === link.dataset.exploreYard);
-    if (!tab) return;
-    chooseYard(tab);
-    tab.focus({ preventScroll: true });
+    const choice = yardTabs[next];
+    selectYard(choice);
+    history.replaceState(history.state, '', '#' + choice.getAttribute('aria-controls'));
+    choice.focus();
   });
 });
 
@@ -103,15 +81,25 @@ document.querySelector('.segmented-controls').hidden = false;
 const mowingVideo = document.querySelector('#mowing-video');
 const playClip = document.querySelector('.play-clip');
 if (mowingVideo && playClip) {
-  mowingVideo.controls = false;
-  playClip.hidden = false;
-  playClip.addEventListener('click', () => {
+  const sound = document.querySelector('.clip-sound');
+  const play = () => {
     mowingVideo.controls = true;
     mowingVideo.play().catch(() => {
       playClip.hidden = true;
       mowingVideo.focus();
     });
+  };
+  sound.hidden = false;
+  sound.addEventListener('click', () => {
+    mowingVideo.muted = !mowingVideo.muted;
+    if (!mowingVideo.muted && mowingVideo.paused) play();
   });
+  mowingVideo.addEventListener('volumechange', () => {
+    sound.textContent = mowingVideo.muted ? 'Sound on' : 'Mute sound';
+  });
+  mowingVideo.controls = false;
+  playClip.hidden = false;
+  playClip.addEventListener('click', play);
   mowingVideo.addEventListener('playing', () => {
     if (document.activeElement === playClip) mowingVideo.focus();
     playClip.hidden = true;

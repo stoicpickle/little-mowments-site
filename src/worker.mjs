@@ -53,7 +53,7 @@ export default {
       url.port = '';
       return Response.redirect(url.href, 301);
     }
-    if (['/assets/hero-mowing.mp4', '/assets/hero-1-1.mp4'].includes(url.pathname)) return mowingClip(request, env);
+    if (['/assets/hero-mowing.mp4', '/assets/hero-1-1.mp4', '/assets/hero-1-5.mp4'].includes(url.pathname)) return mowingClip(request, env);
     // Other content remains streamed directly by the asset binding.
     return env.ASSETS.fetch(request);
   }

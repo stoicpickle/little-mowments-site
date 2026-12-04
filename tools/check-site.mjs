@@ -29,7 +29,7 @@ for(const filename of (await readdir(root)).filter(name=>name.endsWith('.html'))
       const nodes = schema['@graph'] || [schema];
       const game = nodes.find(node => node['@type'] === 'VideoGame');
       if (game?.downloadUrl !== 'https://apps.apple.com/app/little-mowments/id6825610405') errors.push(`${filename}: incorrect App Store download URL`);
-      if (game?.softwareVersion !== '1.4') errors.push(`${filename}: released version must be 1.4`);
+      if (game?.softwareVersion !== '1.5') errors.push(`${filename}: released version must be 1.5`);
       if (!nodes.some(node => node['@type'] === 'WebSite' && node.url === 'https://littlemowments.com/' && node.name === 'Little Mowments')) errors.push(`${filename}: missing site identity`);
       if (nodes.some(node => node.aggregateRating || node.review || node.offers)) errors.push(`${filename}: Do not invent ratings, reviews or purchase offers`);
     } catch { errors.push(`${filename}: invalid JSON-LD`); }
@@ -55,16 +55,20 @@ for(const filename of (await readdir(root)).filter(name=>name.endsWith('.html'))
 const js=await readFile(join(root,'site.js'),'utf8');
 for(const [,name] of js.matchAll(/image:\s*'([^']+)'/g))try{await stat(join(root,'assets',name));}catch{errors.push(`missing interaction image ${name}`);}
 const home=await readFile(join(root,'index.html'),'utf8');
+const download = home.match(/<section\b[^>]*aria-labelledby="closing-title"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+for (const text of ['Take the mower for a spin.', 'Fourteen lawns', 'id6825610405?pt=129299158&amp;ct=little-mowments-website&amp;mt=8', 'assets/yard-classic.webp']) {
+  if (!download.includes(text)) errors.push('Download section is missing ' + text);
+}
 const yardIds=[...home.matchAll(/data-yard="([^"]+)"/g)].map(match=>match[1]);
 const moodIds=[...home.matchAll(/data-mood="([^"]+)"/g)].map(match=>match[1]);
-if(JSON.stringify(yardIds)!==JSON.stringify(['classic','orchard','cottage','pumpkin','fernwood','creekside']))errors.push('Homepage must offer the six released houses');
+if(JSON.stringify(yardIds)!==JSON.stringify(['classic','orchard','cottage','pumpkin','fernwood','creekside','supper','lamplight']))errors.push('Homepage must offer seven included houses and optional Lamplight Bend');
 if(JSON.stringify(moodIds)!==JSON.stringify(['afternoon','sunset','moonlight']))errors.push('Homepage must preview the three released moods');
 let assetBytes=0;for(const name of await readdir(join(root,'assets')))assetBytes+=(await stat(join(root,'assets',name))).size;
 // Retain 1.0 media for cached pages. This is a bundle cap, not initial transfer:
 // only one clip loads, images below the hero are lazy, and selectors load on demand.
-if(assetBytes>8*1024*1024)errors.push(`assets exceed 8MiB including retained media: ${assetBytes}`);
-for(const clip of ['hero-mowing.mp4','hero-1-1.mp4'])if((await stat(join(root,'assets',clip))).size>4*1024*1024)errors.push(`${clip} exceeds the bounded 4MiB byte-range handler`);
-if((await stat(join(root,'assets','hero-1-1.mp4'))).size>1.6*1024*1024)errors.push('Current hero exceeds its 1.6MiB download budget');
+if(assetBytes>10*1024*1024)errors.push(`assets exceed 10MiB including retained media: ${assetBytes}`);
+for(const clip of ['hero-mowing.mp4','hero-1-1.mp4','hero-1-5.mp4'])if((await stat(join(root,'assets',clip))).size>4*1024*1024)errors.push(`${clip} exceeds the bounded 4MiB byte-range handler`);
+if((await stat(join(root,'assets','hero-1-5.mp4'))).size>1.6*1024*1024)errors.push('Current hero exceeds its 1.6MiB download budget');
 const icon=await readFile(join(root,'apple-touch-icon.png'));
 if(icon.toString('hex',0,8)!=='89504e470d0a1a0a'||icon.readUInt32BE(16)!==180||icon.readUInt32BE(20)!==180)errors.push('Apple icon must be a 180x180 PNG');
 const favicon=await readFile(join(root,'favicon.ico'));
