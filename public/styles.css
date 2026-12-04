@@ -75,7 +75,7 @@ p + p { margin-top: 16px; }
 .mowing-section { display: grid; grid-template-columns: .85fr 1.35fr; gap: 85px; align-items: center; border-top: 1px solid var(--line); }
 .mowing-copy h2 { margin-bottom: 25px; }
 .mowing-copy > p:not(.eyebrow) { font-size: 17px; color: var(--muted); }
-.mowing-copy .comparison-hint { font-size: 14px !important; margin-top: 26px; display: flex; gap: 12px; align-items: center; color: var(--orange) !important; }
+
 .comparison { min-width: 0; }
 .comparison-picture { padding: 9px; border: 1px solid var(--line); border-radius: 20px; background: #e5e9d9; }
 .comparison-picture img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 12px; background: #bfcd9c; }
@@ -105,7 +105,6 @@ p + p { margin-top: 16px; }
 .yard-story h3 { font-size: 38px; margin-bottom: 20px; }
 .yard-story > p { font-size: 17px; color: var(--muted); }
 .yard-detail { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 28px; font-size: 15px; font-weight: 600; }
-.yard-story .small-note { font-size: 14px; margin-top: 8px; }
 .no-script { margin-top: 18px; }
 .life-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .life-card { min-width: 0; }
@@ -151,7 +150,6 @@ p + p { margin-top: 16px; }
 .closing-offer { margin-block-start: 1rem; max-inline-size: 36ch; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.5; }
 .closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-block-start: 1rem; }
 .closing-help { display: inline-flex; align-items: center; min-block-size: 44px; font-size: .9375rem; text-underline-offset: .25em; }
-.closing-save { margin-block-start: .4rem; color: var(--sage); font-size: .875rem; }
 .closing-yard { inline-size: min(100%, 22rem); justify-self: center; }
 .closing a:focus-visible { outline-color: var(--paper); }
 .closing a:active { opacity: .85; }
@@ -208,7 +206,7 @@ p + p { margin-top: 16px; }
   .site-header { min-height: 82px; gap: 15px; }
   .brand { width: 134px; }
   .site-header nav { gap: 17px; font-size: 14px; }
-  .site-header nav a:first-child { display: none; }
+  .site-header nav { flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
   .hero { display: block; padding-block: 30px 25px; }
   .eyebrow { font-size: 12px; margin-bottom: 15px; }
   .hero h1 { font-size: clamp(37px,10.2vw,48px); }
@@ -225,7 +223,7 @@ p + p { margin-top: 16px; }
   .mowing-section { display: flex; flex-direction: column; gap: 28px; align-items: stretch; }
   .mowing-copy h2 { margin-bottom: 20px; }
   .mowing-copy > p:not(.eyebrow) { font-size: 16px; }
-  .mowing-copy .comparison-hint { margin-top: 20px; }
+
   .comparison figcaption { gap: 12px; padding-top: 14px; }
   .segmented-controls { width: 100%; }
   .segmented-controls button { flex: 1; }
@@ -342,3 +340,10 @@ p + p { margin-top: 16px; }
 }
 .gameplay-print .clip-sound:focus-visible { outline-color: var(--green); }
 html:has(.yard-panel:target) { scroll-behavior: auto; }
+
+#soundtrack audio { width: min(100%, 360px); display: block; margin-block: 16px 8px; }
+#soundtrack .track-credit { font-size: 14px; }
+.policy nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.press-kit .kit-download { margin-block: 22px 8px; }
+.press-kit video { display: block; width: min(100%, 760px); height: auto; border-radius: 12px; margin-block: 16px; }
+.press-kit .kit-download small { color: inherit; }

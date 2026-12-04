@@ -63,28 +63,47 @@ const lawnStates = {
   before: {
     image: 'mowing-before.jpg',
     alt: "Buttercup House before mowing, with an uncut lawn.",
-    caption: 'A fresh lawn, ready for a few passes.'
+    caption: 'Buttercup House before mowing.'
   },
   after: {
     image: 'mowing-after.jpg',
     alt: "The same Buttercup House lawn after mowing, with visible freshly cut lines.",
-    caption: 'Same lawn. Your mowing lines.'
+    caption: 'Buttercup House after mowing.'
   }
 };
-const cutButtons = [...document.querySelectorAll('[data-cut]')];
-cutButtons.forEach(button => button.addEventListener('click', () => {
-  const state = lawnStates[button.dataset.cut];
-  if (!state) return;
-  cutButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  const image = document.querySelector('#comparison-image');
-  image.src = `assets/${state.image}`;
-  image.alt = state.alt;
-  document.querySelector('#comparison-caption').textContent = state.caption;
-}));
+function wirePictureChoices(buttonSelector, imageSelector, captionSelector, stateFor) {
+  const buttons = [...document.querySelectorAll(buttonSelector)];
+  let selection = 0;
+  for (const button of buttons) {
+    button.addEventListener('click', async () => {
+      const request = ++selection;
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const state = stateFor(button);
+      const current = document.querySelector(imageSelector);
+      const next = current.cloneNode(false);
+      next.loading = 'eager';
+      next.alt = state.alt;
+      next.src = `assets/${state.image}`;
+      try {
+        await next.decode();
+      } catch {
+        return; // Keep the visible choice selected and available for another try.
+      }
+      if (request !== selection) return;
+      current.replaceWith(next);
+      document.querySelector(captionSelector).textContent = state.caption;
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+}
+wirePictureChoices('[data-cut]', '#comparison-image', '#comparison-caption', button => lawnStates[button.dataset.cut]);
 document.querySelector('.segmented-controls').hidden = false;
 
 // The poster and native player work without JavaScript. Fetch the clip on play.
 const mowingVideo = document.querySelector('#mowing-video');
+const soundtrack = document.querySelector('#soundtrack audio');
+soundtrack.addEventListener('play', () => mowingVideo.pause());
+mowingVideo.addEventListener('play', () => soundtrack.pause());
 const playClip = document.querySelector('.play-clip');
 if (mowingVideo && playClip) {
   const sound = document.querySelector('.clip-sound');
@@ -139,14 +158,8 @@ const moods = {
   sunset: { name: 'Sunset', image: 'mood-v11-sunset.jpg', alt: 'The same Pumpkin Porch lawn in warm sunset light, with glowing windows and pumpkins.' },
   moonlight: { name: 'Moonlight', image: 'mood-v11-moonlight.jpg', alt: 'The same Pumpkin Porch lawn in soft moonlight, with warm windows and glowing jack-o-lanterns.' }
 };
-const moodButtons = [...document.querySelectorAll('[data-mood]')];
-moodButtons.forEach(button => button.addEventListener('click', () => {
+wirePictureChoices('[data-mood]', '#mood-image', '#mood-caption', button => {
   const mood = moods[button.dataset.mood];
-  if (!mood) return;
-  moodButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  const image = document.querySelector('#mood-image');
-  image.src = `assets/${mood.image}`;
-  image.alt = mood.alt;
-  document.querySelector('#mood-caption').textContent = `Pumpkin Porch · ${mood.name}`;
-}));
+  return { ...mood, caption: `Pumpkin Porch · ${mood.name}` };
+});
 document.querySelector('.mood-controls').hidden = false;

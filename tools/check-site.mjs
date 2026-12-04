@@ -66,6 +66,12 @@ if(JSON.stringify(moodIds)!==JSON.stringify(['afternoon','sunset','moonlight']))
 let assetBytes=0;for(const name of await readdir(join(root,'assets')))assetBytes+=(await stat(join(root,'assets',name))).size;
 // Retain 1.0 media for cached pages. This is a bundle cap, not initial transfer:
 // only one clip loads, images below the hero are lazy, and selectors load on demand.
+const sample = await stat(join(root, 'assets', 'spring-showers-preview.mp3'));
+if (sample.size > 512 * 1024) errors.push('Soundtrack sample exceeds 512 KiB');
+if (!home.includes('<audio controls preload="none"')) errors.push('Soundtrack must load on demand');
+for (const name of ['little-mowments-press-kit.zip','orchard-loop-1080p.mp4']) {
+  if ((await stat(join(root, 'press-assets', name))).size >= 25 * 1024 * 1024) errors.push(name + ' exceeds the per-file deployment limit');
+}
 if(assetBytes>10*1024*1024)errors.push(`assets exceed 10MiB including retained media: ${assetBytes}`);
 for(const clip of ['hero-mowing.mp4','hero-1-1.mp4','hero-1-5.mp4'])if((await stat(join(root,'assets',clip))).size>4*1024*1024)errors.push(`${clip} exceeds the bounded 4MiB byte-range handler`);
 if((await stat(join(root,'assets','hero-1-5.mp4'))).size>1.6*1024*1024)errors.push('Current hero exceeds its 1.6MiB download budget');

@@ -1,6 +1,6 @@
 // Static Assets currently ignores byte ranges. Safari needs them for MP4s.
 // Keep buffering bounded to these small, build-validated clips (max 4 MiB each).
-async function mowingClip(request, env) {
+async function mediaWithRanges(request, env) {
   const response = await env.ASSETS.fetch(request);
   if (response.status !== 200 || !['GET', 'HEAD'].includes(request.method)) return response;
   const headers = new Headers(response.headers);
@@ -53,7 +53,7 @@ export default {
       url.port = '';
       return Response.redirect(url.href, 301);
     }
-    if (['/assets/hero-mowing.mp4', '/assets/hero-1-1.mp4', '/assets/hero-1-5.mp4'].includes(url.pathname)) return mowingClip(request, env);
+    if (['/assets/hero-mowing.mp4', '/assets/hero-1-1.mp4', '/assets/hero-1-5.mp4', '/assets/spring-showers-preview.mp3'].includes(url.pathname)) return mediaWithRanges(request, env);
     // Other content remains streamed directly by the asset binding.
     return env.ASSETS.fetch(request);
   }
