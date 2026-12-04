@@ -58,6 +58,19 @@ accepted these website fields while version 1.0 (4) remained Waiting for Review:
 Those fields remain the website's canonical destinations. Website deployments
 do not change the app binary or submit a new app version.
 
+## After a website release
+
+Verify the mobile house strip and the gameplay link with both touch and keyboard.
+On the custom domain, check Home, Support, Privacy and Press for an injected
+Cloudflare Insights script or a request to `/cdn-cgi/rum`. The Web Analytics
+setting for littlemowments.com should be **Disable**.
+
+When game content changes, sync the domain's existing Search for Agents instance
+in Cloudflare AI Search. After the job completes, query `/.well-known/search?q=...`
+for Supper House, Lamplight Bend, fourteen lawns and snow. Check that the results
+describe the current free houses and optional winter house. If the index cannot
+be kept current, turn off the domain's Search for Agents discovery until it can.
+
 ## Release copy
 
 The homepage presents Little Mowments 1.5 (Apple ID `6825610405`). Supper House brings the free download to seven houses and fourteen lawns. Lamplight Bend is an optional purchase. The closing download section, including its tracked App Store link and Buttercup House illustration, lives in `public/index.html` and `public/styles.css`.

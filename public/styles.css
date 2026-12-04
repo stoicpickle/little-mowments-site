@@ -88,6 +88,8 @@ p + p { margin-top: 16px; }
 .yards-section { background: var(--sage); border-block: 1px solid #cdd7bc; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 80px; margin-bottom: 38px; }
 .section-heading > p { max-width: 390px; color: var(--muted); font-size: 17px; }
+.buyer-facts { padding-block: 0.75rem; color: var(--muted); font-size: .94rem; line-height: 1.6; text-align: center; text-wrap: pretty; }
+.buyer-facts span { padding-inline: .25em; }
 .yard-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 23px; }
 .yard-tab { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 12px 8px; border-radius: 12px; border: 1px solid transparent; background: transparent; text-align: center; color: var(--ink); transition: background .18s ease; }
 .yard-tab img { width: 74px; height: 74px; object-fit: contain; flex: none; }
@@ -229,8 +231,9 @@ p + p { margin-top: 16px; }
   .segmented-controls button { flex: 1; }
   .section-heading { display: block; margin-bottom: 27px; }
   .section-heading > p { margin-top: 20px; max-width: none; font-size: 16px; }
-  .yard-tabs { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .yard-tab { padding: 11px 5px; }
+  .yard-tabs { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 5px 5px 10px; }
+  .yard-tab { flex: 0 0 135px; padding: 11px 5px; scroll-snap-align: start; }
+  .yard-tab:active { background: var(--paper); }
   .yard-tab img { width: 75px; height: 75px; }
   .yard-tab > span { font-size: 15px; }
   .yard-tab small { font-size: 12px; }
