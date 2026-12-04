@@ -63,12 +63,12 @@ const lawnStates = {
   before: {
     image: 'mowing-before.jpg',
     alt: "Buttercup House before mowing, with an uncut lawn.",
-    caption: 'A fresh lawn, ready for a few passes.'
+    caption: 'Buttercup House before mowing.'
   },
   after: {
     image: 'mowing-after.jpg',
     alt: "The same Buttercup House lawn after mowing, with visible freshly cut lines.",
-    caption: 'Same lawn. Your mowing lines.'
+    caption: 'Buttercup House after mowing.'
   }
 };
 const cutButtons = [...document.querySelectorAll('[data-cut]')];
@@ -85,6 +85,9 @@ document.querySelector('.segmented-controls').hidden = false;
 
 // The poster and native player work without JavaScript. Fetch the clip on play.
 const mowingVideo = document.querySelector('#mowing-video');
+const soundtrack = document.querySelector('#soundtrack audio');
+soundtrack.addEventListener('play', () => mowingVideo.pause());
+mowingVideo.addEventListener('play', () => soundtrack.pause());
 const playClip = document.querySelector('.play-clip');
 if (mowingVideo && playClip) {
   const sound = document.querySelector('.clip-sound');

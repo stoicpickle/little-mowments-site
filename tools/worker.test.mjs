@@ -83,3 +83,13 @@ test('video range buffering is bounded when the asset has no length header', asy
   assert.equal(response.status, 503);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
 });
+
+test('soundtrack supports seeking without changing audio type', async () => {
+  const url = 'https://littlemowments.com/assets/spring-showers-preview.mp3';
+  const env = { ASSETS: { fetch: () => new Response('0123456789', { headers: { 'Content-Type': 'audio/mpeg' } }) } };
+  const response = await worker.fetch(new Request(url, { headers: { Range: 'bytes=3-5' } }), env);
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get('Content-Range'), 'bytes 3-5/10');
+  assert.equal(response.headers.get('Content-Type'), 'audio/mpeg');
+  assert.equal(await response.text(), '345');
+});
